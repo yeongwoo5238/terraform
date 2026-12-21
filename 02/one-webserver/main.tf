@@ -54,12 +54,12 @@ resource "aws_instance" "myinstance" {
   user_data_replace_on_change = true
 
   user_data = <<-EOF
-    #!/bin/bash
-    sudo apt update
-    sudo apt install -y apache2
-    echo 'WEB' > /var/www/html/index.html
-    systemctl start apache2
-  EOF
+#!/bin/bash
+sudo apt update
+sudo apt install -y apache2
+echo 'WEB' > /var/www/html/index.html
+systemctl start apache2
+EOF
 
   tags = {
     Name = "myinstance"
